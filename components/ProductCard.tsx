@@ -12,6 +12,7 @@ export interface Product {
   image: string;
   sold: boolean;
   collection: 'with-charm' | 'without-charm';
+  removableCharm?: boolean;
 }
 
 interface ProductCardProps {
@@ -24,18 +25,22 @@ export default function ProductCard({ product, onViewDetails, onAddToCart }: Pro
   return (
     <div className="group relative bg-brand-darker/60 border border-brand-border/40 rounded-2xl overflow-hidden backdrop-blur-sm transition-all duration-500 hover:border-brand-gold/40 hover:shadow-[0_10px_30px_-10px_rgba(212,175,55,0.15)] flex flex-col h-full">
       {/* Image container */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-brand-darker/80">
+      <div 
+        onClick={() => onViewDetails(product)}
+        className="relative aspect-[3/4] w-full overflow-hidden bg-brand-darker/80 cursor-pointer"
+      >
         <img 
           src={product.image} 
           alt={product.name} 
           loading="lazy"
+          decoding="async"
           className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${product.sold ? 'opacity-60 grayscale-[30%]' : ''}`}
         />
         
         {/* Dark overlay on hover */}
         <div className="absolute inset-0 bg-brand-darker/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
           <button 
-            onClick={() => onViewDetails(product)}
+            onClick={(e) => { e.stopPropagation(); onViewDetails(product); }}
             className="p-3 bg-brand-light/10 hover:bg-brand-gold text-brand-light hover:text-brand-dark rounded-full backdrop-blur-md transition-all duration-300 transform translate-y-4 group-hover:translate-y-0"
             title="Ver detalles"
           >
@@ -43,7 +48,7 @@ export default function ProductCard({ product, onViewDetails, onAddToCart }: Pro
           </button>
           {!product.sold && (
             <button 
-              onClick={() => onAddToCart(product)}
+              onClick={(e) => { e.stopPropagation(); onAddToCart(product); }}
               className="p-3 bg-brand-light/10 hover:bg-brand-gold text-brand-light hover:text-brand-dark rounded-full backdrop-blur-md transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 delay-75"
               title="Añadir al carrito"
             >
@@ -64,10 +69,12 @@ export default function ProductCard({ product, onViewDetails, onAddToCart }: Pro
         {/* Unique label */}
         <div className="absolute top-4 left-4 flex flex-col gap-1.5 items-start">
           <span className="px-3 py-1 bg-brand-dark/80 border border-brand-border/60 text-brand-sand text-[10px] uppercase tracking-widest rounded-full backdrop-blur-sm">
-            Pieza Única
+            Pieza Única • 1 de 1
           </span>
           <span className="px-3 py-1 bg-brand-dark/85 border border-brand-gold/40 text-brand-gold text-[9px] uppercase tracking-widest rounded-full backdrop-blur-sm font-semibold shadow-sm">
-            {product.collection === 'with-charm' ? 'Dos en Uno (Con Charm)' : 'Sin Charm'}
+            {product.collection === 'with-charm' 
+              ? (product.removableCharm === false ? 'Con Charm (Dije Fijo)' : 'Dos en Uno (Con Charm)')
+              : 'Sin Charm'}
           </span>
         </div>
       </div>

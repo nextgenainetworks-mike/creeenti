@@ -53,7 +53,8 @@ const INITIAL_PRODUCTS: Product[] = [
     length: '45 cm + dije',
     image: '/assets/collar-4.jpg',
     sold: false,
-    collection: 'with-charm'
+    collection: 'with-charm',
+    removableCharm: false
   },
   {
     id: 'manantial-vida',
@@ -121,7 +122,7 @@ const INITIAL_PRODUCTS: Product[] = [
     price: 52.00,
     description: 'Vibrante collar de cuentas rojas con espaciadores rosa pálido y un elegante colgante de pez plano con acabado dorado brillante. Dije desmontable.',
     material: 'Cuentas de coral reconstituido, espaciadores de vidrio rosa y dije de pez de latón pulido',
-    energy: 'El color rojo simboliza la pasión por la vida y el pez (Icthus) representa el símbolo histórico de la fe. Un de recordatorio de fortaleza espiritual, valentía y testimonio.',
+    energy: 'El color rojo simboliza la pasión por la vida y el pez (Icthus) representa el símbolo histórico de la fe. Un recordatorio de fortaleza espiritual, valentía y testimonio.',
     length: '47 cm + 6 cm de colgante',
     image: '/assets/collar-10.jpg',
     sold: false,
@@ -137,7 +138,8 @@ const INITIAL_PRODUCTS: Product[] = [
     length: '47 cm + dije',
     image: '/assets/collar-11.jpg',
     sold: false,
-    collection: 'with-charm'
+    collection: 'with-charm',
+    removableCharm: false
   },
   {
     id: 'estrella-mar',
@@ -149,7 +151,8 @@ const INITIAL_PRODUCTS: Product[] = [
     length: '46 cm + dije',
     image: '/assets/collar-12.jpg',
     sold: false,
-    collection: 'with-charm'
+    collection: 'with-charm',
+    removableCharm: false
   },
   {
     id: 'luz-del-alma',
@@ -161,7 +164,8 @@ const INITIAL_PRODUCTS: Product[] = [
     length: '47 cm + dije',
     image: '/assets/collar-13.jpg',
     sold: false,
-    collection: 'with-charm'
+    collection: 'with-charm',
+    removableCharm: false
   },
   {
     id: 'promesa-alba',
@@ -320,14 +324,6 @@ export default function App() {
     triggerNotification('¡Gracias por tu compra! Tu orden ha sido procesada.', 'success');
   };
 
-  const handleResetBoutique = () => {
-    localStorage.removeItem('cree_en_ti_sold_products');
-    localStorage.removeItem('cree_en_ti_cart');
-    setProducts(INITIAL_PRODUCTS);
-    setCart([]);
-    triggerNotification('Boutique restablecida. Todo el inventario disponible de nuevo.', 'info');
-  };
-
   // Filter products based on selected tab
   const filteredProducts = products.filter(product => {
     if (selectedCollection === 'all') return true;
@@ -438,9 +434,9 @@ export default function App() {
           <div className="bg-brand-gold/5 border border-brand-gold/20 rounded-2xl p-5 mb-8 animate-fade-in flex items-start gap-3">
             <Star className="text-brand-gold shrink-0 mt-0.5" size={16} />
             <div>
-              <h4 className="text-xs font-bold text-brand-gold uppercase tracking-wider mb-1">Colección con Charms (Diseño Dos en Uno)</h4>
+              <h4 className="text-xs font-bold text-brand-gold uppercase tracking-wider mb-1">Colección con Charms (Diseños Dos en Uno y Dijes Fijos)</h4>
               <p className="text-xs text-brand-sand/80 leading-relaxed font-light">
-                Estas piezas exclusivas cuentan con un diseño versátil. El aro dorado de cada collar sostiene un hermoso dije (charm) removible, permitiéndote usarlo completo para un estilo audaz y lleno de simbolismo, o retirar el dije y lucir un elegante collar continuo de cuentas.
+                Esta selección reúne nuestras piezas con dijes simbólicos de fe. La mayoría cuenta con un versátil diseño <strong>Dos en Uno</strong> con dije removible (para lucirlo completo o como collar continuo), junto a creaciones especiales de cordón y cuentas con dije artesanal fijo.
               </p>
             </div>
           </div>
@@ -496,7 +492,7 @@ export default function App() {
             </div>
             <h4 className="font-display text-base uppercase tracking-widest text-brand-light">Compra Confiable</h4>
             <p className="text-xs font-sans font-light text-brand-sand/70 max-w-xs mx-auto leading-relaxed">
-              Procesa tu pedido de forma segura mediante la conveniencia de **ATH Móvil** o con el respaldo mundial de **PayPal**.
+              Procesa tu pedido de forma segura y directa mediante <strong className="text-brand-gold font-medium">ATH Móvil</strong> con confirmación personalizada de tu orden por <strong className="text-brand-light/90 font-medium">WhatsApp</strong>.
             </p>
           </div>
         </div>
@@ -510,12 +506,12 @@ export default function App() {
             <span>© 2026 Cree en Tí Jewelry. Todos los derechos reservados.</span>
           </div>
           
-          <div className="flex items-center gap-4">
-            <span className="px-3 py-1 bg-brand-light/5 border border-brand-border/30 rounded text-[9px] uppercase tracking-wider font-semibold">
+          <div className="flex items-center gap-3 flex-wrap justify-center">
+            <span className="px-3 py-1 bg-brand-gold/10 border border-brand-gold/30 text-brand-gold rounded text-[9px] uppercase tracking-wider font-semibold">
               ATH Móvil disponible
             </span>
-            <span className="px-3 py-1 bg-brand-light/5 border border-brand-border/30 rounded text-[9px] uppercase tracking-wider font-semibold">
-              PayPal disponible
+            <span className="px-3 py-1 bg-brand-light/5 border border-brand-border/20 text-brand-light/35 rounded text-[9px] uppercase tracking-wider font-medium">
+              PayPal (Próximamente)
             </span>
           </div>
 

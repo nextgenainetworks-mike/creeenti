@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { X, ShoppingBag, ShieldCheck, Heart, Sparkles } from 'lucide-react';
 import { Product } from './ProductCard';
 
@@ -9,10 +9,19 @@ interface ProductDetailModalProps {
 }
 
 export default function ProductDetailModal({ product, onClose, onAddToCart }: ProductDetailModalProps) {
+  useEffect(() => {
+    if (!product) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [product, onClose]);
+
   if (!product) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4" role="dialog" aria-modal="true">
       {/* Backdrop */}
       <div 
         className="fixed inset-0 bg-black/85 backdrop-blur-sm transition-opacity duration-300"
@@ -36,6 +45,7 @@ export default function ProductDetailModal({ product, onClose, onAddToCart }: Pr
           <img 
             src={product.image} 
             alt={product.name} 
+            decoding="async"
             className="w-full h-full object-cover"
           />
           {product.sold && (
@@ -55,10 +65,12 @@ export default function ProductDetailModal({ product, onClose, onAddToCart }: Pr
                 Colección Cree en Tí
               </span>
               <span className="text-[10px] uppercase tracking-widest text-brand-sand border border-brand-border/60 px-3 py-1 rounded-full">
-                Pieza Única
+                Pieza Única • 1 de 1
               </span>
               <span className="text-[10px] uppercase tracking-widest text-brand-gold/80 border border-brand-gold/30 px-3 py-1 rounded-full bg-brand-gold/5 font-semibold">
-                {product.collection === 'with-charm' ? 'Dos en Uno (Con Charm)' : 'Sin Charm'}
+                {product.collection === 'with-charm' 
+                  ? (product.removableCharm === false ? 'Con Charm (Dije Fijo)' : 'Dos en Uno (Con Charm)')
+                  : 'Sin Charm'}
               </span>
             </div>
             
@@ -66,8 +78,13 @@ export default function ProductDetailModal({ product, onClose, onAddToCart }: Pr
               {product.name}
             </h2>
             
-            <div className="font-serif text-2xl text-brand-gold font-medium mb-6">
-              ${product.price.toFixed(2)}
+            <div className="flex items-baseline gap-3 mb-6">
+              <span className="font-serif text-2xl text-brand-gold font-medium">
+                ${product.price.toFixed(2)}
+              </span>
+              <span className="text-[10px] uppercase tracking-wider text-brand-sand/70 bg-brand-light/5 border border-brand-border/30 px-2.5 py-0.5 rounded-full">
+                Envío Gratis PR / EE.UU.
+              </span>
             </div>
 
             <div className="space-y-6 text-brand-light/75 font-sans font-light text-sm leading-relaxed">
@@ -87,15 +104,27 @@ export default function ProductDetailModal({ product, onClose, onAddToCart }: Pr
               </div>
 
               {product.collection === 'with-charm' ? (
-                <div className="bg-brand-gold/5 border border-brand-gold/20 rounded-xl p-3.5 flex items-start gap-2.5">
-                  <Sparkles size={16} className="text-brand-gold shrink-0 mt-0.5" />
-                  <div>
-                    <h5 className="text-xs font-bold text-brand-gold uppercase tracking-wider mb-0.5">Diseño Dos en Uno (Con Charm)</h5>
-                    <p className="text-xs text-brand-sand/80 font-light leading-relaxed">
-                      Esta pieza incluye un dije (charm) removible. Puedes usar el collar con el dije para un look destacado y simbólico, o retirar el dije del aro dorado para lucirlo como un collar de cuentas clásico y minimalista.
-                    </p>
+                product.removableCharm === false ? (
+                  <div className="bg-brand-gold/5 border border-brand-gold/20 rounded-xl p-3.5 flex items-start gap-2.5">
+                    <Sparkles size={16} className="text-brand-gold shrink-0 mt-0.5" />
+                    <div>
+                      <h5 className="text-xs font-bold text-brand-gold uppercase tracking-wider mb-0.5">Diseño con Dije Fijo</h5>
+                      <p className="text-xs text-brand-sand/80 font-light leading-relaxed">
+                        Esta pieza artesanal cuenta con un dije central integrado de forma fija en su composición, pensado para mantener siempre su equilibrio visual y su simbolismo de fe.
+                      </p>
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="bg-brand-gold/5 border border-brand-gold/20 rounded-xl p-3.5 flex items-start gap-2.5">
+                    <Sparkles size={16} className="text-brand-gold shrink-0 mt-0.5" />
+                    <div>
+                      <h5 className="text-xs font-bold text-brand-gold uppercase tracking-wider mb-0.5">Diseño Dos en Uno (Con Charm)</h5>
+                      <p className="text-xs text-brand-sand/80 font-light leading-relaxed">
+                        Esta pieza incluye un dije (charm) removible. Puedes usar el collar con el dije para un look destacado y simbólico, o retirar el dije del aro dorado para lucirlo como un collar de cuentas clásico y minimalista.
+                      </p>
+                    </div>
+                  </div>
+                )
               ) : (
                 <div className="bg-brand-light/5 border border-brand-border/25 rounded-xl p-3.5 flex items-start gap-2.5">
                   <ShieldCheck size={16} className="text-brand-gold/60 shrink-0 mt-0.5" />

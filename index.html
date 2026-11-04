@@ -3,7 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cree en Tí — Colección Exclusiva de Joyería Única</title>
+    <meta name="theme-color" content="#0d0d11" />
+    <title>Cree en Tí — Colección Exclusiva de Joyería Única (Uno de 1)</title>
+    <meta name="description" content="Cada collar de la colección Cree en Tí ha sido creado a mano como una pieza única e irrepetible (Uno de 1). Diseñado para inspirar fe, paz y recordar tu valor incalculable. Envío gratis en PR y EE.UU." />
+    
+    <!-- Open Graph / WhatsApp / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PR" />
+    <meta property="og:site_name" content="Cree en Tí Jewelry" />
+    <meta property="og:title" content="Cree en Tí — Joyería Artesanal 'Uno de 1'" />
+    <meta property="og:description" content="Piezas únicas e irrepetibles hechas a mano con propósito y fe. Una pieza, un alma. Envío gratuito en Puerto Rico y EE.UU." />
+    <meta property="og:image" content="/assets/collar-20.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cree en Tí — Joyería Artesanal 'Uno de 1'" />
+    <meta name="twitter:description" content="Piezas únicas e irrepetibles hechas a mano con propósito y fe. Envío gratuito en PR y EE.UU." />
+    <meta name="twitter:image" content="/assets/collar-20.jpg" />
+
+    <!-- Tulip Gold SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 17c-3-1-5-4.5-5-8.5 0-1.5 1.5-2.5 3-1 1 1 1.5.5 2-2.5'/%3E%3Cpath d='M12 17c3-1 5-4.5 5-8.5 0-1.5-1.5-2.5-3-1-1 1-1.5.5-2-2.5'/%3E%3Cpath d='M12 17V5.5'/%3E%3Cpath d='M12 17v5'/%3E%3Cpath d='M12 19.5c-2.5-.5-4-2.5-4.5-4'/%3E%3C/svg%3E" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,6 +70,27 @@
       }
       ::-webkit-scrollbar-thumb:hover {
         background: #d4af3788;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes zoomIn {
+        from { opacity: 0; transform: scale(0.96); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      @keyframes slideLeft {
+        from { opacity: 0; transform: translateX(100%); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.25s ease-out forwards;
+      }
+      .animate-zoom-in {
+        animation: zoomIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .animate-slide-left {
+        animation: slideLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
     </style>
   </head>

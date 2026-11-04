@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { X, ShieldCheck, CreditCard, ChevronRight, Phone, CheckCircle2, QrCode, AlertCircle, Loader } from 'lucide-react';
+import { X, ShieldCheck, ChevronRight, Phone, CheckCircle2, AlertCircle, Loader, Copy, Check } from 'lucide-react';
 import { Product } from './ProductCard';
 
 // CONFIGURACIÓN DE TU ATH MÓVIL PERSONAL (Reemplaza con tus datos reales)
 const ATH_MOVIL_PHONE = "(939) 881-3330"; // Número para recibir la transferencia
+const ATH_MOVIL_RAW = "9398813330"; // Número limpio para portapapeles
 const WHATSAPP_PHONE = "19398813330"; // Número para recibir comprobantes por WhatsApp (Formato: 1 + número sin espacios ni guiones)
 
 interface CheckoutModalProps {
@@ -25,6 +26,9 @@ export default function CheckoutModal({ isOpen, onClose, cartItems, onPurchaseSu
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('');
   const [zip, setZip] = useState('');
+  const [orderId, setOrderId] = useState('');
+  const [formError, setFormError] = useState<string | null>(null);
+  const [copiedPhone, setCopiedPhone] = useState(false);
   
   // PayPal simulator states
   const [paypalEmail, setPaypalEmail] = useState('');
@@ -35,31 +39,42 @@ export default function CheckoutModal({ isOpen, onClose, cartItems, onPurchaseSu
 
   if (!isOpen) return null;
 
+  const generateOrderId = () => {
+    const randomDigits = Math.floor(1000 + Math.random() * 9000);
+    return `CET-${randomDigits}`;
+  };
+
+  const handleCopyPhone = () => {
+    navigator.clipboard.writeText(ATH_MOVIL_RAW);
+    setCopiedPhone(true);
+    setTimeout(() => setCopiedPhone(false), 2500);
+  };
+
   // Handle Form Submission / Proceed to Payment
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !email || !address || !city || !zip) {
-      alert('Por favor complete todos los campos de envío.');
+    setFormError(null);
+
+    if (!name.trim() || !email.trim() || !address.trim() || !city.trim() || !zip.trim()) {
+      setFormError('Por favor completa todos los campos de dirección de envío.');
       return;
     }
 
+    const digitsOnly = phone.replace(/\D/g, '');
+    if (method === 'athmovil' && digitsOnly.length < 7) {
+      setFormError('Por favor ingresa un número de teléfono válido para ATH Móvil.');
+      return;
+    }
+
+    const currentOrderId = orderId || generateOrderId();
+    setOrderId(currentOrderId);
+
     if (method === 'athmovil') {
-      if (!phone || phone.length < 7) {
-        alert('Por favor ingrese un número de teléfono válido para ATH Móvil.');
-        return;
-      }
-      // Start ATH Móvil push simulation
       setStep('ath_processing');
-      
-      // Simulate receipt of push notification after 3 seconds
-      setTimeout(() => {
-        // Trigger push notification pop-up state within the screen
-      }, 1000);
     } else {
-      // Start PayPal Simulator
       setStep('paypal_window');
       setPaypalStep('login');
-      setPaypalEmail(email); // Autofill email for convenience
+      setPaypalEmail(email);
     }
   };
 
@@ -72,7 +87,7 @@ export default function CheckoutModal({ isOpen, onClose, cartItems, onPurchaseSu
     const itemsList = cartItems.map(item => `• ${item.name} ($${item.price.toFixed(2)})`).join('\n');
     const shippingInfo = `Cliente: ${name}\nEmail: ${email}\nTeléfono: ${phone || 'N/A'}\nDirección: ${address}, ${city}, PR ${zip}`;
     
-    const textMessage = `Hola! ${paymentText}\n\n*Detalles de la Orden:*\n${itemsList}\n\n*Total:* $${subtotal.toFixed(2)}\n\n*Dirección de Envío:*\n${shippingInfo}`;
+    const textMessage = `¡Hola! ${paymentText}\n\n*Orden:* #${orderId}\n*Detalles de la Orden:*\n${itemsList}\n*Envío:* Gratis (PR / EE.UU.)\n*Total:* $${subtotal.toFixed(2)}\n\n*Dirección de Envío:*\n${shippingInfo}`;
     return encodeURIComponent(textMessage);
   };
 
@@ -105,6 +120,9 @@ export default function CheckoutModal({ isOpen, onClose, cartItems, onPurchaseSu
     setAddress('');
     setCity('');
     setZip('');
+    setOrderId('');
+    setFormError(null);
+    setCopiedPhone(false);
     setPaypalEmail('');
     setPaypalPassword('');
     setPaypalStep('login');
@@ -138,6 +156,13 @@ export default function CheckoutModal({ isOpen, onClose, cartItems, onPurchaseSu
             <p className="text-xs font-sans font-light text-brand-light/50 mb-6">
               Estás adquiriendo piezas de colección únicas. Completa tus datos para el envío.
             </p>
+
+            {formError && (
+              <div className="mb-6 p-3.5 bg-red-500/10 border border-red-500/30 rounded-xl flex items-center gap-2.5 text-xs text-red-300 animate-fade-in">
+                <AlertCircle size={16} className="text-red-400 shrink-0" />
+                <span>{formError}</span>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               
@@ -318,19 +343,34 @@ export default function CheckoutModal({ isOpen, onClose, cartItems, onPurchaseSu
         {step === 'ath_processing' && (
           <div className="p-8 md:p-10 text-center flex flex-col items-center justify-center min-h-[400px]">
             
-            <div className="w-16 h-16 bg-[#e21a22]/10 border border-[#e21a22]/30 rounded-full flex items-center justify-center mb-6">
+            <div className="w-16 h-16 bg-[#e21a22]/10 border border-[#e21a22]/30 rounded-full flex items-center justify-center mb-4">
               <Phone className="text-[#e21a22]" size={28} />
             </div>
 
+            <span className="text-[10px] font-mono uppercase tracking-widest text-brand-gold bg-brand-gold/10 border border-brand-gold/25 px-3 py-1 rounded-full mb-2">
+              Orden #{orderId}
+            </span>
+
             <h3 className="font-display text-2xl text-brand-light mb-2">Instrucciones de Pago</h3>
             <p className="text-sm font-sans font-light text-brand-light/60 max-w-md mb-6 leading-relaxed">
-              Para completar tu compra de estas piezas únicas, realiza la transferencia mediante **ATH Móvil Personal**:
+              Para completar tu compra de estas piezas únicas, realiza la transferencia mediante <strong className="text-brand-light font-medium">ATH Móvil Personal</strong>:
             </p>
 
             <div className="bg-brand-darker/60 border border-brand-border/40 rounded-2xl p-6 w-full max-w-md space-y-4 text-left">
-              <div className="flex justify-between items-center border-b border-brand-border/20 pb-3">
+              <div className="flex justify-between items-center border-b border-brand-border/20 pb-3 gap-2">
                 <span className="text-xs text-brand-light/50 uppercase">Enviar pago a:</span>
-                <span className="text-base font-bold text-brand-gold">{ATH_MOVIL_PHONE}</span>
+                <div className="flex items-center gap-2">
+                  <span className="text-base font-bold text-brand-gold">{ATH_MOVIL_PHONE}</span>
+                  <button
+                    type="button"
+                    onClick={handleCopyPhone}
+                    className="px-2.5 py-1 bg-brand-gold/15 hover:bg-brand-gold/25 border border-brand-gold/30 rounded-lg text-[10px] uppercase tracking-wider text-brand-gold font-semibold flex items-center gap-1 transition-all duration-200"
+                    title="Copiar número de teléfono"
+                  >
+                    {copiedPhone ? <Check size={12} /> : <Copy size={12} />}
+                    <span>{copiedPhone ? 'Copiado' : 'Copiar'}</span>
+                  </button>
+                </div>
               </div>
               <div className="flex justify-between items-center border-b border-brand-border/20 pb-3">
                 <span className="text-xs text-brand-light/50 uppercase">Total a transferir:</span>
@@ -339,7 +379,7 @@ export default function CheckoutModal({ isOpen, onClose, cartItems, onPurchaseSu
               <div className="text-xs text-brand-light/60 space-y-2 pt-1 font-light">
                 <p className="flex items-start gap-2">
                   <span className="w-4 h-4 rounded-full bg-brand-gold/15 text-brand-gold flex items-center justify-center text-[9px] font-bold shrink-0 mt-0.5">1</span>
-                  <span>Abre tu aplicación de <strong>ATH Móvil</strong> y realiza la transferencia al número indicado arriba.</span>
+                  <span>Abre tu aplicación de <strong>ATH Móvil</strong>, transfiere al número de arriba y escribe <strong className="text-brand-gold">#{orderId}</strong> en el mensaje.</span>
                 </p>
                 <p className="flex items-start gap-2">
                   <span className="w-4 h-4 rounded-full bg-brand-gold/15 text-brand-gold flex items-center justify-center text-[9px] font-bold shrink-0 mt-0.5">2</span>
@@ -347,7 +387,7 @@ export default function CheckoutModal({ isOpen, onClose, cartItems, onPurchaseSu
                 </p>
                 <p className="flex items-start gap-2">
                   <span className="w-4 h-4 rounded-full bg-brand-gold/15 text-brand-gold flex items-center justify-center text-[9px] font-bold shrink-0 mt-0.5">3</span>
-                  <span>Envía la captura de pantalla por WhatsApp usando el botón verde de abajo para que podamos validar y procesar tu orden.</span>
+                  <span>Envía la captura por WhatsApp usando el botón verde para reservar formalmente tu pieza <strong>"Uno de 1"</strong>.</span>
                 </p>
               </div>
             </div>
@@ -392,9 +432,11 @@ export default function CheckoutModal({ isOpen, onClose, cartItems, onPurchaseSu
             </p>
             
             <div className="bg-brand-darker/60 border border-brand-border/40 rounded-2xl p-5 max-w-sm w-full text-xs text-left space-y-2 mb-6">
+              <div className="flex justify-between"><span className="text-brand-light/50">Nº de Orden:</span> <span className="font-mono font-bold text-brand-gold">#{orderId}</span></div>
               <div className="flex justify-between"><span className="text-brand-light/50">Comercio:</span> <span className="font-semibold text-brand-light">Cree en Tí Jewelry</span></div>
               <div className="flex justify-between"><span className="text-brand-light/50">Cliente:</span> <span className="text-brand-light">{name}</span></div>
-              <div className="flex justify-between"><span className="text-brand-light/50">Monto:</span> <span className="font-semibold text-brand-gold">${subtotal.toFixed(2)}</span></div>
+              <div className="flex justify-between"><span className="text-brand-light/50">Envío:</span> <span className="text-brand-gold">Gratuito (PR / EE.UU.)</span></div>
+              <div className="flex justify-between"><span className="text-brand-light/50">Monto Total:</span> <span className="font-semibold text-brand-gold">${subtotal.toFixed(2)}</span></div>
             </div>
 
             <button 
