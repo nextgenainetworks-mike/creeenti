@@ -71,11 +71,18 @@ export default function Cart({ isOpen, onClose, cartItems, onRemoveFromCart, onC
                   >
                     {/* Thumbnail */}
                     <div className="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-brand-darker">
-                      <img 
-                        src={item.image} 
-                        alt={item.name} 
-                        className="w-full h-full object-cover"
-                      />
+                      <picture>
+                        <source type="image/webp" srcSet={item.image.replace(/\.jpg$/i, '.webp')} />
+                        <img 
+                          src={item.image} 
+                          alt={item.name}
+                          width={337}
+                          height={600}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover"
+                        />
+                      </picture>
                     </div>
 
                     {/* Details */}

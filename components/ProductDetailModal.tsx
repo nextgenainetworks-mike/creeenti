@@ -42,12 +42,17 @@ export default function ProductDetailModal({ product, onClose, onAddToCart }: Pr
 
         {/* Image Column */}
         <div className="w-full md:w-1/2 aspect-square md:aspect-auto md:h-inherit relative bg-brand-darker/60 flex items-center justify-center">
-          <img 
-            src={product.image} 
-            alt={product.name} 
-            decoding="async"
-            className="w-full h-full object-cover"
-          />
+          <picture className="w-full h-full block">
+            <source type="image/webp" srcSet={product.image.replace(/\.jpg$/i, '.webp')} />
+            <img 
+              src={product.image} 
+              alt={product.name}
+              width={337}
+              height={600}
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
+          </picture>
           {product.sold && (
             <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px] flex items-center justify-center">
               <span className="px-8 py-3 bg-brand-dark border-2 border-brand-gold text-brand-gold font-display font-bold text-xl tracking-widest uppercase rounded shadow-[0_0_20px_rgba(212,175,55,0.4)]">

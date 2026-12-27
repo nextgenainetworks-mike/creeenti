@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { ShoppingBag, Sparkles, Shield, CheckCircle, Heart, Star } from 'lucide-react';
 import ProductCard, { Product } from './components/ProductCard';
-import ProductDetailModal from './components/ProductDetailModal';
-import Cart from './components/Cart';
-import CheckoutModal from './components/CheckoutModal';
 import Notification, { NotificationType } from './components/Notification';
+
+const ProductDetailModal = lazy(() => import('./components/ProductDetailModal'));
+const Cart = lazy(() => import('./components/Cart'));
+const CheckoutModal = lazy(() => import('./components/CheckoutModal'));
 
 const INITIAL_PRODUCTS: Product[] = [
   {
@@ -462,10 +463,11 @@ export default function App() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-            {filteredProducts.map((product) => (
+            {filteredProducts.map((product, index) => (
               <ProductCard 
                 key={product.id}
                 product={product}
+                priority={index < 2 ? 'high' : index === 2 ? 'eager' : 'lazy'}
                 onViewDetails={setSelectedProduct}
                 onAddToCart={handleAddToCart}
               />
@@ -521,30 +523,42 @@ export default function App() {
         </div>
       </footer>
 
-      {/* MODALS & DRAWERS */}
-      <ProductDetailModal 
-        product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
-        onAddToCart={handleAddToCart}
-      />
+      {/* MODALS & DRAWERS (Code-split & lazy-loaded on demand) */}
+      {selectedProduct && (
+        <Suspense fallback={null}>
+          <ProductDetailModal 
+            product={selectedProduct}
+            onClose={() => setSelectedProduct(null)}
+            onAddToCart={handleAddToCart}
+          />
+        </Suspense>
+      )}
 
-      <Cart 
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        cartItems={cart}
-        onRemoveFromCart={handleRemoveFromCart}
-        onCheckout={() => {
-          setIsCartOpen(false);
-          setIsCheckoutOpen(true);
-        }}
-      />
+      {isCartOpen && (
+        <Suspense fallback={null}>
+          <Cart 
+            isOpen={isCartOpen}
+            onClose={() => setIsCartOpen(false)}
+            cartItems={cart}
+            onRemoveFromCart={handleRemoveFromCart}
+            onCheckout={() => {
+              setIsCartOpen(false);
+              setIsCheckoutOpen(true);
+            }}
+          />
+        </Suspense>
+      )}
 
-      <CheckoutModal 
-        isOpen={isCheckoutOpen}
-        onClose={() => setIsCheckoutOpen(false)}
-        cartItems={cart}
-        onPurchaseSuccess={handlePurchaseSuccess}
-      />
+      {isCheckoutOpen && (
+        <Suspense fallback={null}>
+          <CheckoutModal 
+            isOpen={isCheckoutOpen}
+            onClose={() => setIsCheckoutOpen(false)}
+            cartItems={cart}
+            onPurchaseSuccess={handlePurchaseSuccess}
+          />
+        </Suspense>
+      )}
 
       {/* TOAST NOTIFICATION */}
       {notification && (

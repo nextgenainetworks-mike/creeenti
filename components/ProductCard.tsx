@@ -17,11 +17,15 @@ export interface Product {
 
 interface ProductCardProps {
   product: Product;
+  priority?: 'high' | 'eager' | 'lazy';
   onViewDetails: (product: Product) => void;
   onAddToCart: (product: Product) => void;
 }
 
-export default function ProductCard({ product, onViewDetails, onAddToCart }: ProductCardProps) {
+export default function ProductCard({ product, priority = 'lazy', onViewDetails, onAddToCart }: ProductCardProps) {
+  const webpSrc = product.image.replace(/\.jpg$/i, '.webp');
+  const isLazy = priority === 'lazy';
+
   return (
     <div className="group relative bg-brand-darker/60 border border-brand-border/40 rounded-2xl overflow-hidden backdrop-blur-sm transition-all duration-500 hover:border-brand-gold/40 hover:shadow-[0_10px_30px_-10px_rgba(212,175,55,0.15)] flex flex-col h-full">
       {/* Image container */}
@@ -29,13 +33,19 @@ export default function ProductCard({ product, onViewDetails, onAddToCart }: Pro
         onClick={() => onViewDetails(product)}
         className="relative aspect-[3/4] w-full overflow-hidden bg-brand-darker/80 cursor-pointer"
       >
-        <img 
-          src={product.image} 
-          alt={product.name} 
-          loading="lazy"
-          decoding="async"
-          className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${product.sold ? 'opacity-60 grayscale-[30%]' : ''}`}
-        />
+        <picture>
+          <source type="image/webp" srcSet={webpSrc} />
+          <img 
+            src={product.image} 
+            alt={product.name}
+            width={337}
+            height={600}
+            loading={isLazy ? 'lazy' : 'eager'}
+            decoding={priority === 'high' ? 'sync' : 'async'}
+            fetchPriority={priority === 'high' ? 'high' : undefined}
+            className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${product.sold ? 'opacity-60 grayscale-[30%]' : ''}`}
+          />
+        </picture>
         
         {/* Dark overlay on hover */}
         <div className="absolute inset-0 bg-brand-darker/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
