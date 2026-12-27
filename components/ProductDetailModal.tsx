@@ -43,12 +43,21 @@ export default function ProductDetailModal({ product, onClose, onAddToCart }: Pr
         {/* Image Column */}
         <div className="w-full md:w-1/2 aspect-square md:aspect-auto md:h-inherit relative bg-brand-darker/60 flex items-center justify-center">
           <picture className="w-full h-full block">
-            <source type="image/webp" srcSet={product.image.replace(/\.jpg$/i, '.webp')} />
+            <source
+              type="image/avif"
+              srcSet={`${product.image.replace(/\.jpg$/i, '')}-540w.avif 540w, ${product.image.replace(/\.jpg$/i, '')}.avif 900w`}
+              sizes="(max-width: 767px) 92vw, 448px"
+            />
+            <source
+              type="image/webp"
+              srcSet={`${product.image.replace(/\.jpg$/i, '')}-540w.webp 540w, ${product.image.replace(/\.jpg$/i, '')}.webp 900w`}
+              sizes="(max-width: 767px) 92vw, 448px"
+            />
             <img 
               src={product.image} 
               alt={product.name}
-              width={337}
-              height={600}
+              width={900}
+              height={1600}
               decoding="async"
               className="w-full h-full object-cover"
             />

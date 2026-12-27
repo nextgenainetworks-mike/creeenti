@@ -23,8 +23,9 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, priority = 'lazy', onViewDetails, onAddToCart }: ProductCardProps) {
-  const webpSrc = product.image.replace(/\.jpg$/i, '.webp');
+  const basePath = product.image.replace(/\.jpg$/i, '');
   const isLazy = priority === 'lazy';
+  const cardSizes = '(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 340px';
 
   return (
     <div className="group relative bg-brand-darker/60 border border-brand-border/40 rounded-2xl overflow-hidden backdrop-blur-sm transition-all duration-500 hover:border-brand-gold/40 hover:shadow-[0_10px_30px_-10px_rgba(212,175,55,0.15)] flex flex-col h-full">
@@ -34,12 +35,21 @@ export default function ProductCard({ product, priority = 'lazy', onViewDetails,
         className="relative aspect-[3/4] w-full overflow-hidden bg-brand-darker/80 cursor-pointer"
       >
         <picture>
-          <source type="image/webp" srcSet={webpSrc} />
+          <source
+            type="image/avif"
+            srcSet={`${basePath}-540w.avif 540w, ${basePath}.avif 900w`}
+            sizes={cardSizes}
+          />
+          <source
+            type="image/webp"
+            srcSet={`${basePath}-540w.webp 540w, ${basePath}.webp 900w`}
+            sizes={cardSizes}
+          />
           <img 
             src={product.image} 
             alt={product.name}
-            width={337}
-            height={600}
+            width={900}
+            height={1600}
             loading={isLazy ? 'lazy' : 'eager'}
             decoding={priority === 'high' ? 'sync' : 'async'}
             fetchPriority={priority === 'high' ? 'high' : undefined}
