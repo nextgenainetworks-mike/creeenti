@@ -21,79 +21,24 @@
 
     <!-- Tulip Gold SVG Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 17c-3-1-5-4.5-5-8.5 0-1.5 1.5-2.5 3-1 1 1 1.5.5 2-2.5'/%3E%3Cpath d='M12 17c3-1 5-4.5 5-8.5 0-1.5-1.5-2.5-3-1-1 1-1.5.5-2-2.5'/%3E%3Cpath d='M12 17V5.5'/%3E%3Cpath d='M12 17v5'/%3E%3Cpath d='M12 19.5c-2.5-.5-4-2.5-4.5-4'/%3E%3C/svg%3E" />
-    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts (trimmed to used weights only) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              brand: {
-                gold: '#d4af37',
-                goldlight: '#f3e5ab',
-                dark: '#0d0d11',
-                darker: '#060608',
-                light: '#f9f6f0',
-                sand: '#e2d4c9',
-                border: 'rgba(255, 255, 255, 0.08)'
-              }
-            },
-            fontFamily: {
-              serif: ['Cormorant Garamond', 'serif'],
-              sans: ['Inter', 'sans-serif'],
-              display: ['Cinzel', 'serif']
-            }
-          }
-        }
-      }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Minimal critical paint style to avoid flash before CSS loads -->
     <style>
-      html {
-        scroll-behavior: smooth;
-      }
       body {
-        font-family: 'Inter', sans-serif;
+        margin: 0;
         background-color: #0d0d11;
         color: #f9f6f0;
       }
-      ::-webkit-scrollbar {
-        width: 6px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #060608;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #d4af3744;
-        border-radius: 3px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #d4af3788;
-      }
-      @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(4px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      @keyframes zoomIn {
-        from { opacity: 0; transform: scale(0.96); }
-        to { opacity: 1; transform: scale(1); }
-      }
-      @keyframes slideLeft {
-        from { opacity: 0; transform: translateX(100%); }
-        to { opacity: 1; transform: translateX(0); }
-      }
-      .animate-fade-in {
-        animation: fadeIn 0.25s ease-out forwards;
-      }
-      .animate-zoom-in {
-        animation: zoomIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      }
-      .animate-slide-left {
-        animation: slideLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      }
     </style>
-    <script type="module" crossorigin src="/assets/index-Ctk88x6E.js"></script>
+    <script type="module" crossorigin src="/assets/index-0dOrpBnK.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DpWNLvwG.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DxdO5PYC.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-HtSHmMH4.css">
   </head>
   <body>
     <div id="root"></div>
